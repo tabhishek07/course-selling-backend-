@@ -1,27 +1,18 @@
 const { Router } = require("express");
+require("dotenv").config();
+const { signupHandler, loginHandler, purchaseHandler } = require("../controllers/userController.js");
+const { auth } = require("../middleware/auth.js");
 
-const userRouter = Router(); 
+const secret = process.env.JWT_SECRET;
 
-userRouter.post("/signup", function(req, res){
-    res.json({
-        message: "inside signup"
-    })
-});
+const userRouter = Router();
 
+userRouter.post("/signup", signupHandler)
 
-userRouter.post("/login",  function(req, res){
-    res.json({
-        message: "inside login "
-    })
-});
+userRouter.post("/login", loginHandler);
 
-
-userRouter.get("/purchases", function(req, res){
-    res.json({
-        message: "inside all courses purchased by user"
-    })
-});
+userRouter.get("/purchases",auth, purchaseHandler);
 
 module.exports = {
-    userRouter: userRouter
-}
+  userRouter: userRouter,
+};
